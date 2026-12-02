@@ -54,17 +54,17 @@ export const UNIT_DOSSIER_CONFIG = {
     dossier1: {
       tag: 'Dossier 01',
       title: 'Le Lexique de l\'Identité',
-      subtitle: 'Écoute • Dictée • Cartes 3D'
+      subtitle: 'Identité • Famille • Stéréotypes (28 mots)'
     },
     dossier2: {
       tag: 'Dossier 02',
       title: 'Le Studio de la Diversité',
-      subtitle: 'Pronoms Démonstratifs & Possessifs'
+      subtitle: 'Adjectifs • Pronominaux • Passé Composé / Imparfait'
     },
     dossier3: {
       tag: 'Dossier 03',
-      title: 'L\'Atelier Créatif & Jeux',
-      subtitle: 'Projets • Écriture • Quêtes'
+      title: 'L\'Atelier & Musée Personnel',
+      subtitle: 'Activités • Mon Musée Personnel • Écriture'
     }
   },
   'unite-4': {

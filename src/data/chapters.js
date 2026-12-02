@@ -1,3 +1,5 @@
+import { UNIT3_VOCABULARY, UNIT3_GRAMMAR_SUMMARY } from './unit3Data';
+
 export const chapters = [
   {
     id: 'unite-reprise',
@@ -169,17 +171,10 @@ export const chapters = [
   },
   {
     id: 'unite-3',
-    title: "Unité 3: Identité et Expression de Soi",
-    description: "Analyser la diversité culturelle, l'expression artistique, les valeurs personnelles et l'appartenance communautaire.",
-    grammar: [
-      { 
-        title: "Les Pronoms Démonstratifs & Possessifs", 
-        content: "Exprimer ses choix personnels: 'Mon identité et la tienne', 'Ceux qui défendent la diversité...'" 
-      }
-    ],
-    vocabulary: [
-      { term: "L'appartenance", definition: "Le fait de se sentir membre d'un groupe ou d'une communauté.", english: "Belonging" }
-    ],
+    title: "Unité 3 : L'Identité et l'Héritage",
+    description: "Explorer les dimensions multiples de l'identité personnelle et de l'héritage culturel, déconstruire les stéréotypes et raconter son histoire avec précision (ACTFL Intermediate-Mid).",
+    grammar: UNIT3_GRAMMAR_SUMMARY,
+    vocabulary: UNIT3_VOCABULARY,
     practice: []
   },
   {

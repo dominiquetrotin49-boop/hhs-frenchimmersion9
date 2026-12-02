@@ -11,6 +11,7 @@ import './VocabularySection.css';
 import StationPracticeWidget from './StationPracticeWidget';
 import ImperatifSection from './ImperatifSection';
 import ObligationSubjonctifSection from './ObligationSubjonctifSection';
+import Unit3GrammarSection from './Unit3GrammarSection';
 import { STATION_PRACTICE_DATA } from '../../data/unit1StationPractice';
 import { REPRISE_STATION_PRACTICE_DATA } from '../../data/unitRepriseStationPractice';
 
@@ -840,6 +841,7 @@ function GrammarSection({ data, chapterId: propChapterId }) {
   const chapterId = propChapterId || routeChapterId;
   const isReprise = chapterId === 'unite-reprise';
   const isUnit2 = chapterId === 'unite-2';
+  const isUnit3 = chapterId === 'unite-3';
   const currentDossiers = isReprise ? REPRISE_GRAMMAR_DOSSIERS : LE_PASSE_GRAMMAR_DOSSIERS;
 
   // Secondary header tab state (defaulting to 'dossiers' so content is immediately visible)
@@ -963,6 +965,8 @@ function GrammarSection({ data, chapterId: propChapterId }) {
               ? "🧭 L'Atelier des Fondations : Verbes & Prépositions" 
               : isUnit2
               ? "📢 L'Impératif (Affirmatif et Négatif)"
+              : isUnit3
+              ? "🎨 Adjectifs & Verbes Pronominaux"
               : "📖 L'Atelier du Récit : Passé & Narration"}
           </h3>
         </div>
@@ -983,6 +987,8 @@ function GrammarSection({ data, chapterId: propChapterId }) {
               ? "⚡ Guide de Conjugaison : Le Présent" 
               : isUnit2
               ? "⚡ Les Structures d'Obligation (Il faut que + Subjonctif)"
+              : isUnit3
+              ? "⏳ Passé Composé vs Imparfait (Souvenirs)"
               : "⚡ L'Arsenal de Conjugaison : Les Essentiels"}
           </h3>
         </div>
@@ -1160,6 +1166,8 @@ function GrammarSection({ data, chapterId: propChapterId }) {
           </div>
         ) : isUnit2 ? (
           <ObligationSubjonctifSection />
+        ) : isUnit3 ? (
+          <Unit3GrammarSection initialModule="recit" />
         ) : (
           /* Arsenal du Scénariste for Unité 1 */
           <div className="arsenal-container fade-in">
@@ -2218,6 +2226,8 @@ function GrammarSection({ data, chapterId: propChapterId }) {
           </div>
         ) : isUnit2 ? (
           <ImperatifSection />
+        ) : isUnit3 ? (
+          <Unit3GrammarSection initialModule="adjectifs" />
         ) : (
           /* Studio de Narration for Unité 1 */
           <div className="studio-narratif-container fade-in">

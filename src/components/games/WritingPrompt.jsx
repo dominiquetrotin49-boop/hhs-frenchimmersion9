@@ -8,6 +8,7 @@ import {
   resolveJsonPayload,
   stripLeadingBullet
 } from '../../utils/geminiProxy';
+import { UNIT3_WRITING_PROMPTS } from '../../data/unit3Data';
 
 const RENTREE_PROMPTS = [
   {
@@ -481,7 +482,8 @@ export default function WritingPrompt({ onBack, unitId, chapterId }) {
   const path = typeof window !== "undefined" ? window.location.pathname : "";
   const isUnit1 = unitId === "1" || (chapterId && chapterId.includes("unite-1")) || path.includes("unite-1");
   const isUnit2 = !isUnit1 && (unitId === "unite-2" || chapterId === "unite-2" || path.includes("unite-2"));
-  const promptsList = isUnit2 ? UNIT2_PROMPTS : isUnit1 ? UNIT1_PROMPTS : RENTREE_PROMPTS;
+  const isUnit3 = !isUnit1 && !isUnit2 && (unitId === "unite-3" || chapterId === "unite-3" || path.includes("unite-3"));
+  const promptsList = isUnit3 ? UNIT3_WRITING_PROMPTS : isUnit2 ? UNIT2_PROMPTS : isUnit1 ? UNIT1_PROMPTS : RENTREE_PROMPTS;
 
   const [promptIdx, setPromptIdx] = useState(0);
   const [text, setText] = useState("");
@@ -575,13 +577,17 @@ export default function WritingPrompt({ onBack, unitId, chapterId }) {
     }, 0);
   };
 
-  const titleHeader = isUnit2
+  const titleHeader = isUnit3
+    ? "Atelier d'Écriture : Identité, Souvenirs & Héritage 📝"
+    : isUnit2
     ? "Atelier d'Écriture : Santé Mentale & Bien-Être 📝"
     : isUnit1 
     ? "Atelier d'Écriture : Récits et Portraits Héroïques 📝"
     : "Atelier d'Écriture : Le Présent 📝";
 
-  const subtitleHeader = isUnit2
+  const subtitleHeader = isUnit3
+    ? "Décris un objet personnel, raconte un souvenir au passé composé et à l'imparfait, ou déconstruis un stéréotype avec des adjectifs bien accordés et des verbes pronominaux."
+    : isUnit2
     ? "Rédige des conseils à l'impératif et des recommandations avec « Il faut que » + subjonctif, en réutilisant le vocabulaire du bien-être."
     : isUnit1
     ? "Rédigez vos récits au passé (imparfait / passé composé), intégrez les verbes pronominaux et structurez votre texte avec des connecteurs logiques."

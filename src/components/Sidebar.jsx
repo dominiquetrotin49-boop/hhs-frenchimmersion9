@@ -60,7 +60,8 @@ function Sidebar() {
             const isFullyBlocked = isProduction && (
               chapter.id !== 'unite-reprise' && 
               chapter.id !== 'unite-1' && 
-              chapter.id !== 'unite-2'
+              chapter.id !== 'unite-2' &&
+              chapter.id !== 'unite-3'
             );
 
             return (

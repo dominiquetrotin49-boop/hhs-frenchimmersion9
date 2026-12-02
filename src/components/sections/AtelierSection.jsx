@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import MystereAuPasse from '../games/MystereAuPasse';
 import SauvetageEnImage from '../games/SauvetageEnImage';
 import AtelierEcritureReprise from '../games/AtelierEcritureReprise';
@@ -8,12 +8,15 @@ import CrosswordSection from './CrosswordSection';
 import HeroCrosswordSection from './HeroCrosswordSection';
 import Unit2CrosswordSection from './Unit2CrosswordSection';
 import Unit2FillInBlanksSection from './Unit2FillInBlanksSection';
+import Unit3PracticeSection from './Unit3PracticeSection';
+import Unit3MuseeSection from './Unit3MuseeSection';
 import JeuxSection from './JeuxSection';
 import './AtelierSection.css';
 
 export default function AtelierSection({ chapterId, vocabulary }) {
   const isReprise = !chapterId || chapterId === 'unite-reprise';
   const isUnit2 = chapterId === 'unite-2';
+  const isUnit3 = chapterId === 'unite-3';
 
   const TABS = isReprise
     ? [
@@ -93,6 +96,49 @@ export default function AtelierSection({ chapterId, vocabulary }) {
           badgeBg: 'rgba(124, 58, 237, 0.12)'
         }
       ]
+    : isUnit3
+    ? [
+        {
+          id: 'exercices_u3',
+          title: 'Activités & Témoignages',
+          subtitle: 'Portraits, Pronominaux, Récits & Stéréotypes',
+          icon: '🧩',
+          color: '#4f46e5',
+          badgeBg: 'rgba(79, 70, 229, 0.12)'
+        },
+        {
+          id: 'musee_u3',
+          title: 'Mon Musée Personnel',
+          subtitle: 'Projet final, Rubrique & Boîte à Outils',
+          icon: '🏛️',
+          color: '#059669',
+          badgeBg: 'rgba(5, 150, 105, 0.12)'
+        },
+        {
+          id: 'recits',
+          title: 'Atelier d\'Écriture',
+          subtitle: '3 sujets : Objet, Souvenir & Stéréotypes',
+          icon: '📝',
+          color: '#0891b2',
+          badgeBg: 'rgba(8, 145, 178, 0.12)'
+        },
+        {
+          id: 'mots_croises',
+          title: 'Mots Croisés',
+          subtitle: 'Grilles de révision grammaticale',
+          icon: '🔤',
+          color: '#7c3aed',
+          badgeBg: 'rgba(124, 58, 237, 0.12)'
+        },
+        {
+          id: 'jeux',
+          title: 'Salle d\'Arcade & Quêtes',
+          subtitle: 'Jeux de vocabulaire et d\'évasion',
+          icon: '🎮',
+          color: '#d97706',
+          badgeBg: 'rgba(217, 119, 6, 0.12)'
+        }
+      ]
     : [
         {
           id: 'sauvetage',
@@ -136,7 +182,13 @@ export default function AtelierSection({ chapterId, vocabulary }) {
         }
       ];
 
-  const [activeTab, setActiveTab] = useState(isReprise ? 'atelier_ecriture' : isUnit2 ? 'jeux' : 'sauvetage');
+  const [activeTab, setActiveTab] = useState(
+    isReprise ? 'atelier_ecriture' : isUnit2 ? 'jeux' : isUnit3 ? 'exercices_u3' : 'sauvetage'
+  );
+
+  useEffect(() => {
+    setActiveTab(isReprise ? 'atelier_ecriture' : isUnit2 ? 'jeux' : isUnit3 ? 'exercices_u3' : 'sauvetage');
+  }, [chapterId, isReprise, isUnit2, isUnit3]);
 
   return (
     <div className="atelier-container fade-in">
@@ -190,6 +242,14 @@ export default function AtelierSection({ chapterId, vocabulary }) {
 
         {activeTab === 'textes_trous' && (
           <Unit2FillInBlanksSection />
+        )}
+
+        {activeTab === 'exercices_u3' && (
+          <Unit3PracticeSection />
+        )}
+
+        {activeTab === 'musee_u3' && (
+          <Unit3MuseeSection onNavigateTab={setActiveTab} />
         )}
 
         {activeTab === 'recits' && (

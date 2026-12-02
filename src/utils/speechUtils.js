@@ -45,7 +45,8 @@ const playSpeechSynthesisFallback = (text, options = {}) => {
   // Clean text for natural French speech synthesis
   const cleanedText = text
     .replace(/\(e\)/gi, 'e')
-    .replace(/\s*\((f\.|m\.|f|m|\+[^)]*|APS)\)/gi, '')
+    .replace(/\(le\)/gi, 'le')
+    .replace(/\s*\((?:[fm]\.(?:\s*pl\.)?|pl\.|f|m|adj\.|v\.(?:\s*pron\.)?|\+[^)]*|APS|BD)\)/gi, '')
     .replace(/\s+/g, ' ')
     .trim();
 
